@@ -151,6 +151,20 @@ print(vector_multiplication)
 transpose <- t(matrix_1)
 print(transpose)
 
+# Element-wise (*) vs. Matrix Multiplication (%*%) (§3.3.4 note)
+# Multiplying a 3x2 matrix by the transpose of a 2x3 matrix (also 3x2) is
+# non-conformable for matrix multiplication (%*%), because inner dimensions
+# (2 and 3) do not match. Using `*` instead runs without error, but performs
+# element-wise multiplication rather than matrix multiplication:
+matrix_3x2 <- matrix(1:6, nrow = 3, ncol = 2)
+matrix_2x3 <- matrix(1:6, nrow = 2, ncol = 3)
+transpose_2x3 <- t(matrix_2x3)              # 3x2 matrix
+elementwise_result <- matrix_3x2 * transpose_2x3
+print(elementwise_result)
+# True matrix multiplication works when inner dimensions match (3x2 %*% 2x3 -> 3x3):
+matrix_mult_result <- matrix_3x2 %*% matrix_2x3
+print(matrix_mult_result)
+
 # Arrays ----
 
 ## Creating Arrays ----
@@ -317,6 +331,8 @@ tail(data_frame, n = 3)
 
 ### The summary() function ----
 # Generate a summary of the data frame
+# Note: summary() prints an NA's row only for numeric columns that contain
+# missing values, never for character columns.
 summary(data_frame)
 
 ### The str() function ----
