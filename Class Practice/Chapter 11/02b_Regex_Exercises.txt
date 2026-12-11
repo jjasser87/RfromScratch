@@ -1,0 +1,253 @@
+R from Scratch — Chapter 11 Class Practice · Regex in the Playground
+==========================================================================
+Names: ______________________________   ______________________________
+
+Today there is no R. Everything happens at https://regex101.com
+Fill in this file as you go.
+
+SETUP
+  1. FLAVOR (left panel): PCRE2.
+  2. FLAGS (the box at the end of the pattern): turn on  g  and  m.
+       g = show every match
+       m = ^ and $ work on each line, not just the whole box
+  3. Pattern goes in the top box. Text goes in the big box.
+     Never type quote marks.
+  4. The EXPLANATION panel on the right translates any pattern symbol by
+     symbol. Use it to learn. Your write-ups must say what each piece is
+     FOR in your problem, and which lines your pattern gets wrong. The
+     panel can't do that part.
+
+THE SYMBOLS (fill in the "Caught" column during Part 1)
+  Pattern            Means                                   Caught in Text A
+  DTA                those letters, anywhere                 ____________
+  .                  any one character                       ____________
+  \.                 a real dot (\ makes a symbol plain)     ____________
+  \d                 one digit                               ____________
+  \d+                one or more digits                      ____________
+  \d{3}              exactly three digits                    ____________
+  {1,2}              one or two of the thing before it
+  [A-Z]              one character from the set              ____________
+  [^0-9]             one character NOT in the set
+  \w                 a letter, digit or _                    ____________
+  \s                 a space (or tab, or line break)
+  ?                  the thing before it is optional         ____________
+  *                  zero or more of the thing before it
+  |                  or                                      ____________
+  ( )                a group; ? + * apply to the whole group
+  ^   $              start of the line / end of the line     ____________
+  \b                 the edge of a word                      ____________
+  Flag i             ignore capitals
+
+  These are instructions, not plain characters:  . ? * + ^ $ | ( ) [ ] { }
+  To match one of them as a character, put \ in front:  \.  \$  \(  \?
+
+==========================================================================
+PART 1 · TEXT A (paste everything between the two lines)
+==========================================================================
+---------------------------------------- start
+Data Analytics meets in CSS 167 at 9:00 a.m.
+Email ana@rollins.edu or Fay@Rollins.edu by 10/28.
+Call the office: (407) 646-2000.
+The textbook costs $49.99, or $5 used.
+I give this movie a 3/10. Not good, not bad: badly made.
+DTA 250, DTA 375 and ADTA 500 all use R.
+color or colour? goodbye, greatest, Great!
+---------------------------------------- end
+
+==========================================================================
+PART 2 · TEXT B, THE WORKED EXAMPLE (paste everything between the lines)
+==========================================================================
+---------------------------------------- start
+ana@rollins.edu
+j.smith@gmail.com
+FAY@Rollins.edu
+lee@cs.rollins.edu
+dev@rollins.edu.fake.com
+follow us @rollins
+ana@rollins
+ana @ rollins.edu
+---------------------------------------- end
+
+How we built it, one step at a time:
+  @                         every line has one
+  \w+@                      the name before it (j.smith comes out as smith@)
+  \w+@\w+\.\w+              name, @, domain, a real dot, an ending
+  [\w.]+@[\w.]+\.\w+        [\w.] = a word character OR a dot: lines 1-5
+  ^[\w.]+@(\w+\.)?rollins\.edu$    with flag i: Rollins addresses only
+
+THE WRITE-UP. Every exercise below gets one like this.
+  In words:      A Rollins address is a name, an @, optionally a department
+                 name and a dot, then rollins.edu, and nothing after it.
+                 Capitals don't matter. Lines 1, 3 and 4 should match.
+  Regex:         ^[\w.]+@(\w+\.)?rollins\.edu$
+  Flags:         g m i
+  Piece by piece:
+     ^              the address starts the line
+     [\w.]+         the name: letters, digits, _ or dots, at least one
+     @              the @ itself
+     (\w+\.)?       an optional department part, like "cs."
+     rollins\.edu   the domain; \. is a real dot, not "any character"
+     $              nothing after .edu, which keeps dev's fake address out
+  Wrong lines:   None of the 8. It would wrongly accept "a..b@rollins.edu",
+                 and it rejects a name with a hyphen (mary-jo@rollins.edu).
+  A decision:    Department addresses count as Rollins. Capitals don't
+                 matter (flag i), because email ignores case.
+
+==========================================================================
+PART 3 · YOUR TURN, IN PAIRS
+==========================================================================
+Do Exercise 1 and Exercise 2. Then do Exercise 3 OR Exercise 4.
+Exercise 5 is optional.
+
+For each one:
+  * Write "In words" FIRST, before you type any pattern. Decide which
+    lines should match. Some lines are there on purpose to trick you.
+  * Then build the pattern a step at a time, like the email example.
+  * There is more than one right answer. A pattern that leaves a line out
+    is fine if your write-up says so and says why.
+
+--------------------------------------------------------------------------
+EXERCISE 1 · DATES
+--------------------------------------------------------------------------
+---------------------------------------- start
+The midterm is on 10/28/2026.
+Grades post 1/5/27 at noon.
+Database export: 2026-10-28
+Due Oct 28, 2026 by 5 p.m.
+Born October 28 2006
+UK style: 28/10/2026
+Typo in the form: 13/45/2026
+I give this movie a 3/10.
+Call 407-646-2000 for help.
+---------------------------------------- end
+
+In words (before any pattern):
+  What counts as a date? Which formats? Which line numbers should match?
+
+
+Regex (one pattern, or one per format):
+
+Flags:
+
+Piece by piece:
+
+
+Wrong lines (matched but shouldn't, or missed but should):
+
+
+A decision you made, and why:
+
+
+--------------------------------------------------------------------------
+EXERCISE 2 · PHONE NUMBERS
+--------------------------------------------------------------------------
+---------------------------------------- start
+(407) 646-2000
+407-646-2000
+407.646.2000
+4076462000
++1 407 646 2000
+Extension only: 646-2000
+Order #123-456-78901
+Student ID 4076462000123
+Date: 10/28/2026
+---------------------------------------- end
+
+In words (before any pattern):
+
+
+Regex:
+
+Flags:
+
+Piece by piece:
+
+
+Wrong lines:
+
+
+A decision you made, and why:
+
+
+--------------------------------------------------------------------------
+EXERCISE 3 · SCORES OUT OF 10   (lines from the book's IMDB reviews)
+--------------------------------------------------------------------------
+---------------------------------------- start
+3 out of 10 just for the well played scenes
+I'm giving this movie a 3/10, an improvement from the 0.5/10 I was originally going to give it.
+Just say no to this movie, though. 2/10.
+back in 74/75 my Dad took me my brother & sister to Newbury cinema
+I'm stunned to see the 8/10 average rating for the show.
+Definitely give this one a look. 8.5/10
+A perfect 10 out of 10!
+the 9/11 attacks
+---------------------------------------- end
+
+In words (before any pattern):
+
+
+Regex:
+
+Flags:
+
+Piece by piece:
+
+
+Wrong lines:
+
+
+A decision you made, and why:
+
+
+--------------------------------------------------------------------------
+EXERCISE 4 · PRICES
+--------------------------------------------------------------------------
+---------------------------------------- start
+The textbook costs $49.99 new.
+A used copy is $5.
+The laptop was $1,299.00 on sale.
+Lunch: 12.50 dollars
+Tuition is USD 20000 per term.
+The app costs $.99
+$12.5 is not how prices are written.
+---------------------------------------- end
+
+In words (before any pattern):
+
+
+Regex:
+
+Flags:
+
+Piece by piece:
+
+
+Wrong lines:
+
+
+A decision you made, and why:
+
+
+--------------------------------------------------------------------------
+EXERCISE 5 (OPTIONAL) · YOUR PROJECT DATASET
+--------------------------------------------------------------------------
+Paste 8-10 values from a text column in your group's dataset below. Write
+one pattern that would turn that column into a useful TRUE/FALSE variable.
+
+Values:
+
+
+In words:
+
+Regex:
+
+Flags:
+
+Piece by piece:
+
+
+Wrong lines:
+
+
+A decision you made, and why:
+
